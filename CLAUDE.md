@@ -7,9 +7,12 @@
 
 ## Project Structure
 
-The repository is nearly empty for now. Update this list as files are added.
+Everything is at the top level. Update this list as files are added.
 
-- `CLAUDE.md`: this file, at the top level
+- `index.html`: the page and all lesson text
+- `styles.css`: layout and both color themes
+- `script.js`: theme toggle and switching between sections
+- `CLAUDE.md`: this file
 
 ## Key Requirements
 
@@ -23,15 +26,16 @@ The goal: students can explain the main ideas in their own words.
 
 ### Site structure
 
-One long scrolling page, in this order:
+One page that shows one section at a time, in this order:
 
 1. **Top bar**: course title, links to each section, theme toggle
 2. **Introduction**: what the course covers and what students will learn
 3. **Lessons**: normally one per slide, each with a short explanation, a simple example, and a key idea
 4. **Final quiz**: about 5 multiple-choice questions
 
-Students scroll from top to bottom, or use the top bar links to jump to
-any section. The top bar stays visible while they scroll. Nothing is locked.
+JavaScript switches between sections. Students use the Previous and Next links,
+or the top bar links to jump to any section. The top bar stays visible while
+they scroll. Nothing is locked.
 
 ### Phases
 

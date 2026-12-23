@@ -1,0 +1,144 @@
+/* Plain on purpose: the visual design comes later. */
+
+:root {
+  color-scheme: light;
+  --background: #ffffff;
+  --text: #222222;
+  --link: #0b57d0;
+  --border: #767676;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #181818;
+  --text: #eeeeee;
+  --link: #9ec1ff;
+  --border: #8c8c8c;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font-family: system-ui, sans-serif;
+  line-height: 1.6;
+}
+
+a {
+  color: var(--link);
+}
+
+/* Top bar */
+
+.top-bar {
+  position: sticky;
+  top: 0;
+  padding: 0.5rem 1rem;
+  background: var(--background);
+  border-bottom: 1px solid var(--border);
+}
+
+.top-bar-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.course-title {
+  margin: 0;
+  font-weight: bold;
+}
+
+button {
+  min-height: 2.75rem;
+  padding: 0 0.75rem;
+  font: inherit;
+}
+
+/* On narrow screens the links stay on one line and scroll sideways. */
+.top-bar ul {
+  display: flex;
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  overflow-x: auto;
+  list-style: none;
+}
+
+.top-bar li {
+  flex: none;
+}
+
+.top-bar li a,
+#pager a {
+  display: inline-block;
+  padding: 0.6rem 0.25rem;
+}
+
+.top-bar a[aria-current] {
+  color: var(--text);
+  font-weight: bold;
+}
+
+/* Keeps focus outlines from being cut off by the scrolling link row. */
+.top-bar a:focus-visible {
+  outline-offset: -2px;
+}
+
+/* Lessons */
+
+main {
+  max-width: 42rem;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+h1,
+h2 {
+  line-height: 1.25;
+}
+
+/* script.js moves focus here so screen readers announce the new section. */
+h1:focus,
+h2:focus {
+  outline: none;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 0.5rem;
+  border: 1px solid var(--border);
+  text-align: left;
+}
+
+.key-idea {
+  padding: 0.75rem;
+  border: 1px solid var(--border);
+}
+
+#pager {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-top: 2rem;
+  border-top: 1px solid var(--border);
+}
+
+#next {
+  margin-left: auto;
+}
