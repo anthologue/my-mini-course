@@ -81,3 +81,71 @@ window.addEventListener("hashchange", () => {
 
 document.getElementById("pager").hidden = false;
 showCurrentSection();
+
+// Final quiz. The questions, correct answers, and explanations are in index.html.
+
+const quizForm = document.getElementById("quiz-form");
+const questions = [...quizForm.querySelectorAll("fieldset")];
+const quizResult = document.getElementById("quiz-result");
+const quizReminder = document.getElementById("quiz-reminder");
+const checkButton = document.getElementById("quiz-check");
+const retryButton = document.getElementById("quiz-retry");
+
+const chosenInput = (question) => question.querySelector("input:checked");
+
+function resultMessage(score) {
+  if (score === questions.length) return "You understood every idea. Well done!";
+  if (score >= 3) return "Good work. Read the explanations for the ones you missed.";
+  return "Look back at the lessons named below, then try again.";
+}
+
+quizForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+
+  const unanswered = questions.filter((question) => !chosenInput(question));
+  if (unanswered.length > 0) {
+    const numbers = unanswered.map((question) => questions.indexOf(question) + 1);
+    quizReminder.textContent =
+      "Still to answer: question" + (numbers.length > 1 ? "s " : " ") + numbers.join(", ") + ".";
+    unanswered[0].querySelector("input").focus();
+    return;
+  }
+  quizReminder.textContent = "";
+
+  let score = 0;
+  questions.forEach((question) => {
+    const isCorrect = chosenInput(question).value === question.dataset.answer;
+    if (isCorrect) score += 1;
+    question.classList.add("checked");
+    question.querySelectorAll("input").forEach((input) => {
+      input.disabled = true;
+      input.parentElement.classList.toggle("correct", input.value === question.dataset.answer);
+    });
+    question.querySelector(".verdict").textContent = isCorrect ? "Correct!" : "Not quite.";
+    question.querySelector(".feedback").hidden = false;
+  });
+
+  quizResult.querySelector("p").textContent =
+    score + " out of " + questions.length + ". " + resultMessage(score);
+  quizResult.hidden = false;
+  checkButton.hidden = true;
+  retryButton.hidden = false;
+  quizResult.focus();
+});
+
+// "Try again" is a reset button, so the browser clears the choices itself.
+quizForm.addEventListener("reset", () => {
+  questions.forEach((question) => {
+    question.classList.remove("checked");
+    question.querySelectorAll("input").forEach((input) => {
+      input.disabled = false;
+      input.parentElement.classList.remove("correct");
+    });
+    question.querySelector(".feedback").hidden = true;
+  });
+  quizReminder.textContent = "";
+  quizResult.hidden = true;
+  checkButton.hidden = false;
+  retryButton.hidden = true;
+  questions[0].querySelector("input").focus();
+});

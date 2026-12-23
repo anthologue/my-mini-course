@@ -11,7 +11,7 @@ Everything is at the top level. Update this list as files are added.
 
 - `index.html`: the page and all lesson text
 - `styles.css`: layout and both color themes
-- `script.js`: theme toggle and switching between sections
+- `script.js`: theme toggle, switching between sections, and the final quiz
 - `fonts/`: the two fonts and their licenses
 - `CLAUDE.md`: this file
 
