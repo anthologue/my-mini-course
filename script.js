@@ -76,7 +76,7 @@ function showCurrentSection() {
 }
 
 window.addEventListener("hashchange", () => {
-  showCurrentSection().querySelector("h1, h2").focus({ preventScroll: true });
+  showCurrentSection().querySelector("h1").focus({ preventScroll: true });
 });
 
 document.getElementById("pager").hidden = false;
