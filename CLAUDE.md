@@ -12,6 +12,7 @@ Everything is at the top level. Update this list as files are added.
 - `index.html`: the page and all lesson text
 - `styles.css`: layout and both color themes
 - `script.js`: theme toggle and switching between sections
+- `fonts/`: the two fonts and their licenses
 - `CLAUDE.md`: this file
 
 ## Key Requirements
@@ -53,6 +54,13 @@ they scroll. Nothing is locked.
 - Compare the lessons with the slides and fix any problems.
 
 Not planned: visitor uploads, accounts, saved scores.
+
+## Design: Citrus pop
+
+- Each section has its own bright band color, shared by the top bar, labels, and key idea.
+- Text on a band is always dark ink, in both themes.
+- Headings use Bricolage Grotesque; other text uses Figtree.
+- Pictures are simple flat shapes drawn as SVG (images written as code).
 
 ## Rules for Claude
 

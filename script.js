@@ -34,15 +34,16 @@ themeToggle.hidden = false;
 
 const sections = [...document.querySelectorAll("main > section")];
 const linkRow = document.querySelector(".top-bar ul");
+// In the same order as the sections.
 const links = [...linkRow.querySelectorAll("a")];
 const previousLink = document.getElementById("previous");
 const nextLink = document.getElementById("next");
 
-function setPagerLink(link, section, label) {
-  link.hidden = !section;
-  if (section) {
-    link.href = "#" + section.id;
-    link.textContent = label + ": " + section.querySelector("h1, h2").textContent;
+function setPagerLink(link, target) {
+  link.hidden = !target;
+  if (target) {
+    link.href = target.hash;
+    link.querySelector(".pager-label").textContent = target.textContent;
   }
 }
 
@@ -50,6 +51,9 @@ function showCurrentSection() {
   const id = location.hash.slice(1);
   const index = Math.max(0, sections.findIndex((section) => section.id === id));
   const current = sections[index];
+
+  // styles.css uses this to give the top bar the section's color.
+  document.documentElement.dataset.section = current.id;
 
   sections.forEach((section) => {
     section.hidden = section !== current;
@@ -65,8 +69,8 @@ function showCurrentSection() {
     }
   });
 
-  setPagerLink(previousLink, sections[index - 1], "Previous");
-  setPagerLink(nextLink, sections[index + 1], "Next");
+  setPagerLink(previousLink, links[index - 1]);
+  setPagerLink(nextLink, links[index + 1]);
   window.scrollTo(0, 0);
   return current;
 }
